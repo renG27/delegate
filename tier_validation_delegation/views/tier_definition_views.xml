@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tier_definition_view_form_inherit_delegate" model="ir.ui.view">
+        <field name="name">tier.definition.form.inherit.delegate</field>
+        <field name="model">tier.definition</field>
+        <field name="inherit_id" ref="base_tier_validation.tier_definition_view_form"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//field[@name='reviewer_id']" position="after">
+                <field name="delegate_id" 
+                       attrs="{'invisible': [('review_type', '!=', 'individual')]}"/>
+            </xpath>
+            
+        </field>
+    </record>
+</odoo>
